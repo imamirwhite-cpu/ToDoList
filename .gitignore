@@ -1,0 +1,10 @@
+# Local app data, including users, tasks, and session tokens
+/data/
+
+# Local test and debug artifacts
+/.tmp/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.log

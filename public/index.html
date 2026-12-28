@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta id="meta-description" name="description" content="Pact is a shared team to-do list. Sign in with your name, no password.">
+  <title>Pact · Team to-do list</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/boulder/Boulder-ovyZ4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <div id="boot" class="boot" role="status">
+    <p data-i18n="boot">Opening the list...</p>
+  </div>
+
+  <section id="login-view" class="login" aria-labelledby="login-heading" hidden>
+    <div class="login__ticket">
+      <div class="login__story">
+        <span class="wordmark wordmark--hero">Pact<span class="wordmark__dot" aria-hidden="true">.</span></span>
+        <div class="login__pitch">
+          <h1 id="login-heading" data-i18n="login.title">A shared list your team can keep.</h1>
+          <p class="login__lede" data-i18n="login.lede">No passwords. Type your name, add tasks, and see who is doing what.</p>
+        </div>
+        <div class="login__roster" id="login-roster" hidden>
+          <p class="login__roster-label" id="roster-label" data-i18n="login.roster">On this list</p>
+          <ul class="roster-list" id="roster-list" aria-labelledby="roster-label"></ul>
+        </div>
+        <p class="login__foot" data-i18n="login.foot">One list. Everyone sees the same thing.</p>
+      </div>
+      <div class="login__panel">
+        <div class="login__panel-inner">
+          <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch to Persian" title="Switch to Persian">
+            <svg class="lang-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <span class="lang-toggle__label" data-lang-label lang="fa">فارسی</span>
+          </button>
+          <form id="login-form" class="login-form" novalidate>
+            <p class="eyebrow" data-i18n="login.signin">Sign in</p>
+            <h2 class="login-form__title" data-i18n="login.heading">What should we call you?</h2>
+            <div class="field">
+              <label for="login-name" data-i18n="login.name">Your name</label>
+              <input id="login-name" name="name" type="text" autocomplete="name" maxlength="40" required dir="auto" placeholder="e.g. Mina" data-i18n-placeholder="login.namePlaceholder" aria-describedby="login-hint login-error">
+              <p id="login-hint" class="hint" data-i18n="login.hint">Use the same name every time so your tasks stay yours.</p>
+            </div>
+            <p id="login-error" class="form-error" role="alert" hidden></p>
+            <button id="login-submit" class="btn btn--primary btn--wide" type="submit" data-i18n="login.submit">Open the list</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-view" class="app" hidden>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="topbar__left">
+          <span class="wordmark wordmark--small">Pact<span class="wordmark__dot" aria-hidden="true">.</span></span>
+          <nav class="topbar__nav" aria-label="Pages" data-i18n-aria-label="nav.pages">
+            <a class="nav-link" href="#/board" data-view-link="board" data-i18n="nav.board">Board</a>
+            <a class="nav-link" href="#/new" data-view-link="new" data-i18n="nav.new">New task</a>
+          </nav>
+        </div>
+        <div class="topbar__right">
+          <div class="team" id="team-summary" hidden>
+            <ul class="team__avatars" id="team-avatars" aria-hidden="true"></ul>
+            <span class="team__label" id="team-label"></span>
+          </div>
+          <button type="button" class="lang-toggle lang-toggle--compact" data-lang-toggle aria-label="Switch to Persian" title="Switch to Persian">
+            <svg class="lang-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <span class="lang-toggle__label" data-lang-label lang="fa">فارسی</span>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme" data-i18n-aria-label="theme.dark" data-i18n-title="theme.dark">
+            <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <div class="you" title="Signed in" data-i18n-title="user.signedIn">
+            <span class="avatar avatar--me" id="me-avatar" aria-hidden="true"></span>
+            <span class="you__name" id="me-name"></span>
+          </div>
+          <button type="button" class="btn btn--quiet btn--compact" id="switch-user" data-i18n="user.switch">Switch name</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div id="board-view" class="board-view">
+        <section class="page-head" aria-labelledby="page-title">
+          <div>
+            <p class="page-head__date" id="today-label"></p>
+            <h1 id="page-title" data-i18n="board.pageTitle">Team list</h1>
+          </div>
+          <p class="page-head__summary" id="page-summary"></p>
+        </section>
+
+        <section class="board-section" aria-labelledby="board-title">
+          <div class="toolbar">
+            <h2 class="toolbar__title" id="board-title" data-i18n="nav.board">Board</h2>
+            <div class="toolbar__controls">
+              <div class="segmented" role="group" aria-label="Filter by person" data-i18n-aria-label="board.filterLabel">
+                <button type="button" class="segmented__btn" data-filter="all" aria-pressed="true" data-i18n="board.filter.all">Everyone</button>
+                <button type="button" class="segmented__btn" data-filter="mine" aria-pressed="false" data-i18n="board.filter.mine">Mine</button>
+                <button type="button" class="segmented__btn" data-filter="unassigned" aria-pressed="false" data-i18n="board.filter.unassigned">Unassigned</button>
+              </div>
+              <div class="search">
+                <label for="search" data-i18n="board.search">Search</label>
+                <input id="search" type="search" placeholder="Title or description" data-i18n-placeholder="board.searchPlaceholder" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="status-tabs" id="status-tabs" role="group" aria-label="Show status" data-i18n-aria-label="board.statusLabel">
+            <button type="button" class="status-tab" data-status="todo" aria-pressed="true"><span data-i18n="status.todo">To do</span> <span class="status-tab__count" data-count="todo">0</span></button>
+            <button type="button" class="status-tab" data-status="doing" aria-pressed="false"><span data-i18n="status.doing">Doing</span> <span class="status-tab__count" data-count="doing">0</span></button>
+            <button type="button" class="status-tab" data-status="done" aria-pressed="false"><span data-i18n="status.done">Done</span> <span class="status-tab__count" data-count="done">0</span></button>
+          </div>
+
+          <div id="board-error" class="banner banner--error" role="alert" hidden>
+            <p id="board-error-text"></p>
+            <button type="button" class="btn btn--quiet" id="board-retry" data-i18n="retry">Try again</button>
+          </div>
+
+          <div id="board-loading" class="loading-panel" role="status" aria-live="polite">
+            <p class="loading-panel__text" data-i18n="board.loading">Loading the team's tasks...</p>
+            <div class="loading-panel__columns" aria-hidden="true">
+              <span data-i18n="status.todo">To do</span><span data-i18n="status.doing">Doing</span><span data-i18n="status.done">Done</span>
+            </div>
+          </div>
+
+          <div id="board" class="board" data-mobile-status="todo" role="group" aria-label="Task board" data-i18n-aria-label="board.aria">
+            <section class="column" data-status="todo" aria-labelledby="col-todo-title">
+              <div class="column__head">
+                <h3 id="col-todo-title" data-i18n="status.todo">To do</h3>
+                <span class="column__count" data-col-count="todo">0</span>
+              </div>
+              <div class="column__list" data-list="todo"></div>
+            </section>
+            <section class="column" data-status="doing" aria-labelledby="col-doing-title">
+              <div class="column__head">
+                <h3 id="col-doing-title" data-i18n="status.doing">Doing</h3>
+                <span class="column__count" data-col-count="doing">0</span>
+              </div>
+              <div class="column__list" data-list="doing"></div>
+            </section>
+            <section class="column" data-status="done" aria-labelledby="col-done-title">
+              <div class="column__head">
+                <h3 id="col-done-title" data-i18n="status.done">Done</h3>
+                <span class="column__count" data-col-count="done">0</span>
+              </div>
+              <div class="column__list" data-list="done"></div>
+            </section>
+          </div>
+
+          <div id="board-empty" class="empty-state" hidden>
+            <h3 id="empty-title" class="empty-state__title"></h3>
+            <p id="empty-text" class="empty-state__text"></p>
+            <button type="button" class="btn btn--primary" id="empty-action"></button>
+          </div>
+        </section>
+      </div>
+
+      <section id="create-view" class="create" aria-labelledby="create-title" hidden>
+        <div class="create__inner">
+          <p class="create__date" id="create-date"></p>
+          <h1 class="create__title" id="create-title" data-i18n="create.title">What needs doing?</h1>
+          <p class="create__lede" data-i18n="create.lede">Write the task, add context, and choose who owns it.</p>
+          <form id="add-form" class="composer" novalidate>
+            <div class="composer__field composer__field--title">
+              <label for="task-title" data-i18n="create.task">Task</label>
+              <input id="task-title" name="title" type="text" maxlength="140" dir="auto" placeholder="Type a task" data-i18n-placeholder="create.taskPlaceholder" required autocomplete="off" aria-describedby="add-error">
+            </div>
+            <div class="composer__field">
+              <label for="task-description"><span data-i18n="create.description">Description</span> <span class="field__optional" data-i18n="create.optional">(optional)</span></label>
+              <textarea id="task-description" name="description" rows="4" maxlength="600" dir="auto" placeholder="What should the team know?" data-i18n-placeholder="create.descriptionPlaceholder"></textarea>
+            </div>
+            <div class="composer__row">
+              <div class="field">
+                <label for="task-assignee" data-i18n="create.assign">Assign to</label>
+                <select id="task-assignee" name="assigneeId"></select>
+              </div>
+              <div class="field">
+                <label for="task-due" data-i18n="create.due">Due</label>
+                <input id="task-due" name="dueDate" type="date">
+              </div>
+              <button class="btn btn--primary add-form__submit" id="add-submit" type="submit" data-i18n="create.submit">Add to board</button>
+            </div>
+            <p id="add-error" class="form-error" role="alert" hidden></p>
+          </form>
+          <div class="create__foot">
+            <a class="text-link" href="#/board" data-i18n="create.back">Back to board</a>
+            <span data-i18n="create.note">Everyone on this list sees the task.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p data-i18n="footer.note">Names only. Everyone on this list can edit every task.</p>
+    </footer>
+  </div>
+
+  <dialog id="task-dialog" class="dialog" aria-labelledby="dialog-title">
+    <form id="edit-form" class="dialog__panel" novalidate>
+      <header class="dialog__head">
+        <div>
+          <p class="eyebrow" data-i18n="dialog.task">Task</p>
+          <h2 class="dialog__title" id="dialog-title" data-i18n="dialog.title">Task details</h2>
+        </div>
+        <button type="button" class="icon-btn" id="dialog-close" aria-label="Close task details" data-i18n-aria-label="dialog.close">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="dialog__body">
+        <div class="field">
+          <label for="edit-title" data-i18n="dialog.titleLabel">Title</label>
+          <input id="edit-title" name="title" type="text" maxlength="140" dir="auto" required autocomplete="off" aria-describedby="edit-error">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="edit-assignee" data-i18n="dialog.assignee">Assigned to</label>
+            <select id="edit-assignee" name="assigneeId"></select>
+          </div>
+          <div class="field">
+            <label for="edit-due" data-i18n="dialog.due">Due date</label>
+            <input id="edit-due" name="dueDate" type="date">
+          </div>
+        </div>
+        <fieldset class="status-field">
+          <legend data-i18n="dialog.status">Status</legend>
+          <div class="status-options">
+            <label class="status-option">
+              <input type="radio" name="edit-status" value="todo">
+              <span data-i18n="status.todo">To do</span>
+            </label>
+            <label class="status-option">
+              <input type="radio" name="edit-status" value="doing">
+              <span data-i18n="status.doing">Doing</span>
+            </label>
+            <label class="status-option">
+              <input type="radio" name="edit-status" value="done">
+              <span data-i18n="status.done">Done</span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="edit-notes"><span data-i18n="dialog.description">Description</span> <span class="field__optional" data-i18n="create.optional">(optional)</span></label>
+          <textarea id="edit-notes" name="notes" rows="4" maxlength="600" dir="auto" placeholder="What should the team know?" data-i18n-placeholder="create.descriptionPlaceholder"></textarea>
+        </div>
+        <p class="dialog__meta" id="edit-meta"></p>
+        <p class="form-error" id="edit-error" role="alert" hidden></p>
+        <div class="delete-confirm" id="delete-confirm" hidden>
+          <p class="delete-confirm__text" data-i18n="dialog.deleteConfirm">Delete this task for everyone? This cannot be undone.</p>
+          <div class="delete-confirm__actions">
+            <button type="button" class="btn btn--quiet" id="delete-cancel" data-i18n="dialog.keep">Keep task</button>
+            <button type="button" class="btn btn--danger" id="delete-yes" data-i18n="dialog.deleteAll">Delete for everyone</button>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog__foot">
+        <button type="button" class="btn btn--danger-quiet" id="delete-start" data-i18n="dialog.delete">Delete task</button>
+        <div class="dialog__foot-right">
+          <button type="button" class="btn btn--quiet" id="edit-cancel" data-i18n="dialog.cancel">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="edit-save" data-i18n="dialog.save">Save changes</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <p class="noscript" data-i18n="noscript">Pact needs JavaScript to sign in and show the board. Enable JavaScript and reload this page.</p>
+  </noscript>
+
+  <template id="task-template">
+    <article class="task-card" data-task-id="">
+      <div class="task-card__main">
+        <label class="check">
+          <input type="checkbox" class="check__input">
+          <span class="check__box" aria-hidden="true">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.3l3 3 6.6-6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </label>
+        <div class="task-card__content">
+          <button type="button" class="task-card__title" data-action="open" dir="auto"></button>
+          <p class="task-card__note" dir="auto" hidden></p>
+        </div>
+      </div>
+      <div class="task-card__meta">
+        <span class="assignee">
+          <span class="avatar avatar--sm" aria-hidden="true"></span>
+          <span class="assignee__name" dir="auto"></span>
+        </span>
+        <span class="task-card__facts">
+          <span class="due" hidden></span>
+          <button type="button" class="text-btn" data-action="advance" hidden></button>
+        </span>
+      </div>
+      <div class="task-card__foot">
+        <button type="button" class="text-btn task-card__details" data-action="details">Add details</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
