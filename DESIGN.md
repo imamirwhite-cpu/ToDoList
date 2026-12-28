@@ -6,9 +6,9 @@ Reading this as: shared team to-do app for small teams, in a poolside zine style
 
 ## Direction
 
-A shared list should feel like a noticeboard the team actually wants to walk past. Pact sits on an Aqua Splash wall: cream paper surfaces, deep teal ink, one coral mark for the thing that matters. Boulder supplies the loud, hand-cut display voice. Instrument Sans keeps the working parts quiet and readable. In dark mode the room becomes near-black violet, surfaces stay deep and matte, and aqua remains the action color, so the poolside identity reads as a night-pool poster rather than an inverted light theme.
+A shared list should feel like a noticeboard the team actually wants to walk past. Pact sits on a Ghost Green wall: pale green paper surfaces, deep forest-green ink, one coral mark for the thing that matters. Boulder supplies the loud, hand-cut display voice. Instrument Sans keeps the working parts quiet and readable. In dark mode the room becomes near-black violet, surfaces stay deep and matte, and aqua remains the action color, so the green identity reads as a night-pool poster rather than an inverted light theme.
 
-The sign-in page is a pool pass: a cream ticket on aqua, split between the promise and one name field. In dark mode the ticket becomes deep violet with violet rules and an offset violet shadow. The board is a wall of three open columns with cream task slips, or deep violet slips in dark mode. Creating a task gets its own page, centered like a chat welcome screen, with one large composer as the focal point. The rest of the app stays flat and practical.
+The sign-in page is a pool pass: a pale green ticket on Ghost Green, split between the promise and one name field. In dark mode the ticket becomes deep violet with violet rules and an offset violet shadow. The board is a wall of three open columns with pale green task slips, or deep violet slips in dark mode. Creating a task gets its own page, centered like a chat welcome screen, with one large composer as the focal point. The rest of the app stays flat and practical.
 
 ## Identity
 
@@ -17,7 +17,7 @@ The sign-in page is a pool pass: a cream ticket on aqua, split between the promi
 - Wordmark: `Pact.` in Boulder, with a coral full stop. The dot is the only logo mark.
 - Display type: Boulder for Latin display, Aban for Persian display. Sizes are shared by both languages: wordmark, login headline, login form heading, page title, create-page headline, column headings, dialog title, and empty-state heading. The wordmark stays Boulder in both languages.
 - UI type: Instrument Sans for English body, labels, buttons, cards, and data; Vazirmatn for the Persian equivalents, including task titles and notes. Fonts are served from the app; no third-party font requests.
-- Motif: thick ink rules, cream paper slips, and one coral mark. In dark mode, ink rules become violet and paper slips become deep violet. No gradients, glass, glow, grid backgrounds, or decorative illustrations.
+- Motif: thick ink rules, pale green paper slips, and one coral mark. In dark mode, ink rules become violet and paper slips become deep violet. No gradients, glass, glow, grid backgrounds, or decorative illustrations.
 
 ## Palette
 
@@ -25,31 +25,31 @@ Light is the default. Dark mirrors every role and is available from the header t
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Page background | `#85CED1` | `#090512` |
-| Surface | `#FFF7E8` | `#130D24` |
-| Paper | `#FFFDF7` | `#1A1230` |
-| Soft surface | `#D6F1F2` | `#241A3F` |
-| Ink | `#0A2E36` | `#F7F1FF` |
-| Muted text | `#345259` | `#B9AAD8` |
-| Hairline | `#9FCBCD` | `#3D2F63` |
-| Control border | `#0A2E36` | `#8F76D8` |
-| Aqua Splash | `#85CED1` | `#7FE3DF` |
-| Deep aqua | `#006C7A` | `#7FE3DF` |
+| Page background | `#CFE6D8` | `#090512` |
+| Surface | `#F5FBF4` | `#130D24` |
+| Paper | `#FDFEFA` | `#1A1230` |
+| Soft surface | `#E0EFE4` | `#241A3F` |
+| Ink | `#0D2B1F` | `#F7F1FF` |
+| Muted text | `#35594A` | `#B9AAD8` |
+| Hairline | `#A8C9B6` | `#3D2F63` |
+| Control border | `#0D2B1F` | `#8F76D8` |
+| Ghost Green | `#CFE6D8` | `#7FE3DF` |
+| Deep green | `#146240` | `#7FE3DF` |
 | Coral accent | `#F2643D` | `#FF8E7A` |
-| Coral text | `#B8341F` | `#FF9D8B` |
+| Coral text | `#A52C18` | `#FF9D8B` |
 | Danger | `#B8341F` | `#FF8E7A` |
-| On ink | `#FFF7E8` | `#090512` |
-| Focus ring | `#0A2E36` | `#C4B5FD` |
-| Story panel | `#D6F1F2` | `#1A1033` |
-| Story ink | `#0A2E36` | `#F7F1FF` |
-| Story muted | `#345259` | `#C6B6E6` |
-| Active selection | `#0A2E36` | `#B9A4FF` |
-| Active text | `#FFF7E8` | `#150C2B` |
-| Primary button | `#0A2E36` | `#7FE3DF` |
-| Primary button text | `#FFF7E8` | `#072227` |
-| Offset shadow | `#0A2E36` | `#241645` |
+| On ink | `#F5FBF4` | `#090512` |
+| Focus ring | `#0D2B1F` | `#C4B5FD` |
+| Story panel | `#CFE6D8` | `#1A1033` |
+| Story ink | `#0D2B1F` | `#F7F1FF` |
+| Story muted | `#1C4633` | `#C6B6E6` |
+| Active selection | `#0D2B1F` | `#B9A4FF` |
+| Active text | `#F5FBF4` | `#150C2B` |
+| Primary button | `#0D2B1F` | `#7FE3DF` |
+| Primary button text | `#F5FBF4` | `#072227` |
+| Offset shadow | `#0D2B1F` | `#241645` |
 
-Aqua Splash is the room in light mode: cream and ink carry the work. In dark mode the room becomes near-black violet, with deep violet surfaces, violet control borders and offset shadows, aqua as the action color, and lavender for active selections. Coral appears only on the wordmark dot, the active navigation marker, the checked box, and overdue dates. The wordmark dot uses coral text, a darker coral in light mode so the mark reads on both cream and aqua. Avatar circles use soft surface and ink, with the current user on aqua; initials carry identity, not color.
+Ghost Green is the room in light mode: pale green paper and deep forest ink carry the work. In dark mode the room becomes near-black violet, with deep violet surfaces, violet control borders and offset shadows, aqua as the action color, and lavender for active selections. Coral appears only on the wordmark dot, the active navigation marker, the checked box, and overdue dates. The wordmark dot uses coral text, a darker coral in light mode so the mark reads on both pale green and Ghost Green. Avatar circles use soft surface and ink, with the current user on the green accent; initials carry identity, not color.
 
 ## Typography
 
@@ -65,17 +65,17 @@ Aqua Splash is the room in light mode: cream and ink carry the work. In dark mod
 
 ## Layout
 
-- Login, 900px and up: one ticket with a 2px control border and an 8px hard offset shadow, split into an aqua story panel and a cream form panel in light mode, or deep violet panels in dark mode. Page padding 24px. Story padding 48 to 64px; form centered in a 380px measure.
+- Login, 900px and up: one ticket with a 2px control border and an 8px hard offset shadow, split into a green story panel and a pale green form panel in light mode, or deep violet panels in dark mode. Page padding 24px. Story padding 48 to 64px; form centered in a 380px measure.
 - Login, below 900px: single column ticket, story becomes a compact header with wordmark, headline, and one sentence. The roster sits below the form heading only when members exist.
-- App shell: cream top bar in light mode, deep violet in dark mode, with a 2px control-border bottom rule, sticky. Main max-width 1240px, padding `clamp(20px, 4vw, 48px)`. Board page: page head, toolbar, status tabs, board.
-- Board, 860px and up: three equal columns with no enclosing cards. Each column has a 2px ink top rule and a heading; task cards are cream paper slips with a 1px ink border in light mode, or deep violet slips with a 1px control border in dark mode. Below 860px: one column at a time, selected with a three-button status control. No horizontal scrolling.
+- App shell: pale green top bar in light mode, deep violet in dark mode, with a 2px control-border bottom rule, sticky. Main max-width 1240px, padding `clamp(20px, 4vw, 48px)`. Board page: page head, toolbar, status tabs, board.
+- Board, 860px and up: three equal columns with no enclosing cards. Each column has a 2px ink top rule and a heading; task cards are pale green paper slips with a 1px ink border in light mode, or deep violet slips with a 1px control border in dark mode. Below 860px: one column at a time, selected with a three-button status control. No horizontal scrolling.
 - Create page: centered composition, maximum 760px, with the date above a large Boulder headline, one sentence, and a surface composer with a 2px control border and 6px hard offset shadow in `--shadow-color`. The title field is a large underline input; description, assignee, and due controls sit below it. The composer is the only elevated surface on the page.
 - Dialog: centered surface, 560px maximum, 16px page gutter, 2px control border, 6px hard offset shadow in `--shadow-color`. Native dialog focus trapping and Escape support.
 - Persian mirrors the layout: the brand and navigation sit on the right, the language switch stays reachable in the top bar, the login story panel moves to the right, and board columns read right to left.
 
 ## Controls and interaction
 
-- Primary buttons are ink with cream text in light mode, or aqua with dark text in dark mode, 12px radius, 48px minimum height. Quiet buttons have no fill and underline on hover. Danger buttons appear only for delete.
+- Primary buttons are ink with pale green text in light mode, or aqua with dark text in dark mode, 12px radius, 48px minimum height. Quiet buttons have no fill and underline on hover. Danger buttons appear only for delete.
 - All inputs, selects, and textareas have visible labels, 44px minimum height, 2px control border, 10px radius, and a 3px focus ring plus a solid focus border. The create-page title field uses a 2px underline rule instead of a full box.
 - Checkboxes are native inputs over a 24px visual square with a 44px hit area. The checked box uses coral and on-coral. Status radios are native inputs inside labeled segments.
 - Every task card has a visible `Add details` or `Edit details` button. It opens the task dialog with the description field focused.
@@ -114,7 +114,7 @@ Not included: passwords, email, avatar uploads, file attachments, subtasks, mult
 
 Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.
 
-- Energy 2: Boulder, Aqua Splash, and the violet night room announce the product; the board itself stays scannable and flat. Light mode is a poolside noticeboard; dark mode is the same room after dark, with violet structure and aqua actions.
+- Energy 2: Boulder, Ghost Green, and the violet night room announce the product; the board itself stays scannable and flat. Light mode is a poolside noticeboard; dark mode is the same room after dark, with violet structure and aqua actions.
 - Rhythm 2: the split sign-in, centered create page, and three-column board each use a different composition.
 - Motion 1: hover, focus, and state feedback only.
 - Content: real data only. No placeholder content in the delivered database.
